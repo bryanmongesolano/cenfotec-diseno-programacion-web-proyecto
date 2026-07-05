@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header id="main-header" class="app-header">
+        <a href="./inicio.html" id="logo" class="logo-container" aria-label="Ir al inicio">
+            <img src="assets/img/logo.png" alt="Logo de la Universidad Cenfotec" class="logo" aria-hidden="true">
+            <h1>Sistema de Egresados</h1>
+        </a>
+        <nav class="main-nav" aria-label="Navegación principal">
+            <a href="./inicio.html" id="nav-vista-index">Inicio</a>
+            <a href="./gestion-carreras.html" id="nav-vista-carreras">Carreras</a>
+            <a href="./gestion-egresados.html" id="nav-vista-egresados">Egresados</a>
+            <button type="button" id="btn-logout" class="btn-logout">Cerrar sesión</button>
+        </nav>
+    </header>
+
+    <main id="main-content" class="main-content">
+        <article id="vista-index" class="view-section">
+            <h2 id="titulo-index" class="section-title" tabindex="-1">Resumen</h2>
+            
+            <dl class="stats-grid">
+                <div class="stat-card">
+                    <dt>Años de trayectoria</dt>
+                    <dd>15</dd>
+                </div>
+                <div class="stat-card">
+                    <dt>Egresados registrados</dt>
+                    <dd id="stat-egresados">0</dd>
+                </div>
+                <div class="stat-card">
+                    <dt>Carreras activas</dt>
+                    <dd id="stat-carreras">0</dd>
+                </div>
+            </dl>
+        </article>
+    </main>
+
+    <script src="js/script.js"></script>
+
+     <script>
+        renderizarDatos();
+    </script>
+</body>
+</html>

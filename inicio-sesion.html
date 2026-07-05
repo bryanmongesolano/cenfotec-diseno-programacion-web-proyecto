@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Caja de mensajes-->
+    <div id="message-box" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+    <header id="main-header" class="app-header">
+        <a href="./inicio.html" id="logo" class="logo-container" aria-label="Ir al inicio">
+            <img src="assets/img/logo.png" alt="Logo de la Universidad Cenfotec" class="logo" aria-hidden="true">
+            <h1>Sistema de Egresados</h1>
+        </a>
+    </header>
+
+    <main id="main-content" class="main-content">
+        <article id="vista-login" class="view-section">
+            <section class="form-card login-box">
+                <form id="form-login" novalidate>
+                    <fieldset>
+                        <div class="form-group">
+                            <label for="login-email">Correo institucional</label>
+                            <input type="email" id="login-email" placeholder="usuario@cenfotec.ac.cr" required autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-pass">Contraseña</label>
+                            <input type="password" id="login-pass" required autocomplete="current-password">
+                        </div>
+                        <button id="form-submit" type="submit" class="btn">
+                            <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Iniciar sesión
+                        </button>
+                    </fieldset>
+                </form>
+            </section>
+        </article>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

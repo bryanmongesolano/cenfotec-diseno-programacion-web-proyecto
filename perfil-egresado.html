@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil del engresado</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header id="main-header" class="app-header">
+        <a href="./inicio.html" id="logo" class="logo-container" aria-label="Ir al inicio">
+            <img src="assets/img/logo.png" alt="Logo de la Universidad Cenfotec" class="logo" aria-hidden="true">
+            <h1>Sistema de Egresados</h1>
+        </a>
+        <nav class="main-nav" aria-label="Navegación principal">
+            <a href="./inicio.html" id="nav-vista-index">Inicio</a>
+            <a href="./gestion-carreras.html" id="nav-vista-carreras">Carreras</a>
+            <a href="./gestion-egresados.html" id="nav-vista-egresados">Egresados</a>
+            <button type="button" id="btn-logout" class="btn-logout">Cerrar sesión</button>
+        </nav>
+    </header>
+
+    <main id="main-content" class="main-content">
+        <article id="vista-perfil" class="view-section">            
+            <div class="profile-container">
+                <button type="button" class="btn btn-outline btn-back-inline" onclick="cerrarPerfil()">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver a egresados
+                </button>
+                
+                <div class="profile-avatar" aria-hidden="true" id="perfil-inicial"></div>
+                <h3 class="profile-name" id="perfil-nombre"></h3>
+                <p class="profile-detail" id="perfil-email"></p>
+                
+                <ul class="profile-list" aria-label="Detalles de graduación y contacto">
+                    <li><strong>Identificación:</strong> <span id="perfil-cedula">-</span></li>
+                    <li><strong>Teléfono:</strong> <span id="perfil-numero">-</span></li>
+                    <li><strong>Carrera:</strong> <span id="perfil-carrera">-</span></li>
+                    <li><strong>Año de Graduación:</strong> <span id="perfil-anio">-</span></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <script src="js/script.js"></script>
+
+    <script>
+        cargarDatosPerfil();
+    </script>
+</body>
+</html>
