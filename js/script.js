@@ -64,12 +64,21 @@ function guardarCarrera(e) {
     const grado = document.getElementById('car-grado').value;
     const activo = document.getElementById('car-estado').checked;
 
+    if (codigo.trim() === '') {
+        mostrarMensaje("El código de carrera es obligatorio.", true);
+        document.getElementById('car-codigo').focus(); return;
+    }
     if (!regexCodigo.test(codigo)) {
         mostrarMensaje("El código solo acepta letras, números y guiones.", true);
         document.getElementById('car-codigo').focus(); return;
     }
-    if (nombre.trim() === '' || grado === '') {
-        mostrarMensaje("Complete los campos obligatorios.", true); return;
+    if (nombre.trim() === '') {
+        mostrarMensaje("El nombre de la carrera es obligatorio.", true);
+        document.getElementById('car-nombre').focus(); return;
+    }
+    if (grado === '') {
+        mostrarMensaje("Seleccione un grado académico.", true);
+        document.getElementById('car-grado').focus(); return;
     }
 
     listaCarreras.push({ codigo, nombre, grado, activo });
