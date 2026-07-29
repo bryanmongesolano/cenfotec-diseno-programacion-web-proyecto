@@ -1,6 +1,8 @@
 // --- ESTADO GLOBAL ---
 let listaCarreras = JSON.parse(localStorage.getItem('carreras_bd')) || [];
 let listaEgresados = JSON.parse(localStorage.getItem('egresados_bd')) || [];
+let indiceEdicionCarrera = null;
+let indiceEdicionEgresado = null;
 
 // --- EXPRESIONES REGULARES ---
 const regexCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -81,8 +83,15 @@ function guardarCarrera(e) {
         document.getElementById('car-grado').focus(); return;
     }
 
-    listaCarreras.push({ codigo, nombre, grado, activo });
-    mostrarMensaje("Carrera registrada exitosamente.");
+    if (indiceEdicionCarrera !== null) {
+        listaCarreras[indiceEdicionCarrera] = { codigo, nombre, grado, activo };
+        mostrarMensaje("Carrera actualizada exitosamente.");
+        salirModoEdicionCarrera();
+    } else {
+        listaCarreras.push({ codigo, nombre, grado, activo });
+        mostrarMensaje("Carrera registrada exitosamente.");
+    }
+
     document.getElementById('form-carrera').reset();
 
     guardarListasEnLocalStorage();
@@ -113,9 +122,53 @@ function renderizarCarreras() {
                         <td>${carrera.nombre}</td>
                         <td>${carrera.grado}</td>
                         <td><span class="badge ${badgeClass}">${badgeText}</span></td>
+                        <td>
+                            <div class="table-actions">
+                                <button type="button" class="btn-icon edit" onclick="entrarModoEdicionCarrera(${index})">
+                                    <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                                    <span class="sr-only">Editar ${carrera.nombre}</span>
+                                </button>
+                                <button type="button" class="btn-icon delete" onclick="eliminarCarrera(${index})">
+                                    <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                                    <span class="sr-only">Eliminar ${carrera.nombre}</span>
+                                </button>
+                            </div>
+                        </td>
                     `;
             tbody.appendChild(fila);
         });
+    }
+}
+
+function entrarModoEdicionCarrera(index) {
+    const carrera = listaCarreras[index];
+    document.getElementById('car-codigo').value = carrera.codigo;
+    document.getElementById('car-nombre').value = carrera.nombre;
+    document.getElementById('car-grado').value = carrera.grado;
+    document.getElementById('car-estado').checked = carrera.activo;
+    indiceEdicionCarrera = index;
+    document.getElementById('texto-btn-carrera').textContent = 'Actualizar Carrera';
+    document.getElementById('btn-cancelar-carrera').classList.remove('hidden');
+}
+
+function salirModoEdicionCarrera() {
+    indiceEdicionCarrera = null;
+    document.getElementById('texto-btn-carrera').textContent = 'Guardar Carrera';
+    document.getElementById('btn-cancelar-carrera').classList.add('hidden');
+}
+
+function cancelarEdicionCarrera() {
+    salirModoEdicionCarrera();
+    document.getElementById('form-carrera').reset();
+}
+
+function eliminarCarrera(index) {
+    if (confirm('¿Eliminar esta carrera?')) {
+        listaCarreras.splice(index, 1);
+        mostrarMensaje('Carrera eliminada.');
+        guardarListasEnLocalStorage();
+        renderizarCarreras();
+        cargarCarreras();
     }
 }
 
@@ -154,8 +207,15 @@ function guardarEgresado(e) {
         document.getElementById('egr-anio').focus(); return;
     }
 
-    listaEgresados.push({ cedula, nombre, email, numero, carrera, anio });
-    mostrarMensaje("Egresado registrado correctamente.");
+    if (indiceEdicionEgresado !== null) {
+        listaEgresados[indiceEdicionEgresado] = { cedula, nombre, email, numero, carrera, anio };
+        mostrarMensaje("Egresado actualizado correctamente.");
+        salirModoEdicionEgresado();
+    } else {
+        listaEgresados.push({ cedula, nombre, email, numero, carrera, anio });
+        mostrarMensaje("Egresado registrado correctamente.");
+    }
+
     document.getElementById('form-egresado').reset();
 
     guardarListasEnLocalStorage();
@@ -189,6 +249,14 @@ function renderizarEgresados() {
                                     <i class="fa-solid fa-eye" aria-hidden="true"></i>
                                     <span class="sr-only">Ver perfil de ${egresado.nombre}</span>
                                 </button>
+                                <button type="button" class="btn-icon edit" onclick="entrarModoEdicionEgresado(${index})">
+                                    <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                                    <span class="sr-only">Editar ${egresado.nombre}</span>
+                                </button>
+                                <button type="button" class="btn-icon delete" onclick="eliminarEgresado(${index})">
+                                    <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                                    <span class="sr-only">Eliminar ${egresado.nombre}</span>
+                                </button>
                             </div>
                         </td>
                     `;
@@ -197,17 +265,51 @@ function renderizarEgresados() {
     }
 }
 
+function entrarModoEdicionEgresado(index) {
+    const egresado = listaEgresados[index];
+    document.getElementById('egr-cedula').value = egresado.cedula;
+    document.getElementById('egr-nombre').value = egresado.nombre;
+    document.getElementById('egr-email').value = egresado.email;
+    document.getElementById('egr-numero').value = egresado.numero;
+    document.getElementById('egr-anio').value = egresado.anio;
+    cargarCarreras();
+    document.getElementById('egr-carrera').value = egresado.carrera;
+    indiceEdicionEgresado = index;
+    document.getElementById('texto-btn-egresado').textContent = 'Actualizar Egresado';
+    document.getElementById('btn-cancelar-egresado').classList.remove('hidden');
+}
+
+function salirModoEdicionEgresado() {
+    indiceEdicionEgresado = null;
+    document.getElementById('texto-btn-egresado').textContent = 'Guardar Egresado';
+    document.getElementById('btn-cancelar-egresado').classList.add('hidden');
+}
+
+function cancelarEdicionEgresado() {
+    salirModoEdicionEgresado();
+    document.getElementById('form-egresado').reset();
+}
+
+function eliminarEgresado(index) {
+    if (confirm('¿Eliminar este egresado?')) {
+        listaEgresados.splice(index, 1);
+        mostrarMensaje('Egresado eliminado.');
+        guardarListasEnLocalStorage();
+        renderizarEgresados();
+    }
+}
+
 function cargarCarreras() {
     const select = document.getElementById('egr-carrera');
     select.innerHTML = '<option value="">Seleccione una carrera</option>';
 
     listaCarreras.forEach(carrera => {
-        if (carrera.activo) {
-            const option = document.createElement('option');
-            option.value = carrera.nombre;
-            option.textContent = `${carrera.nombre} (${carrera.grado})`;
-            select.appendChild(option);
-        }
+        const option = document.createElement('option');
+        option.value = carrera.nombre;
+        option.textContent = carrera.activo
+            ? `${carrera.nombre} (${carrera.grado})`
+            : `${carrera.nombre} (${carrera.grado}) - Inactiva`;
+        select.appendChild(option);
     });
 }
 

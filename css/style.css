@@ -324,6 +324,26 @@ tr:last-child th {
     margin-bottom: 20px;
 }
 
+/* --- ACCIONES EN TABLA --- */
+.table-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.btn-icon.edit {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-icon.delete {
+    color: var(--danger-color);
+    border-color: var(--danger-color);
+}
+
+.btn-cancelar {
+    margin-top: 10px;
+}
+
 /* --- PERFIL DETALLE --- */
 .profile-container {
     width: 100%;
