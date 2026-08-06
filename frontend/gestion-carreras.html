@@ -39,10 +39,8 @@
                         <table>
                             <thead>
                                 <tr>
-                                    <th scope="col">Código</th>
                                     <th scope="col">Nombre</th>
-                                    <th scope="col">Grado</th>
-                                    <th scope="col">Estado</th>
+                                    <th scope="col">Descripción</th>
                                     <th scope="col">Acciones</th>
                                 </tr>
                             </thead>
@@ -57,27 +55,12 @@
                     <form id="form-carrera" novalidate>
                         <fieldset>
                             <div class="form-group">
-                                <label for="car-codigo">Código de carrera</label>
-                                <input type="text" id="car-codigo" placeholder="Ej. ING-01" required>
-                            </div>
-                            <div class="form-group">
                                 <label for="car-nombre">Nombre de la carrera</label>
                                 <input type="text" id="car-nombre" placeholder="Ej. Ingeniería del Software" required>
                             </div>
                             <div class="form-group">
-                                <label for="car-grado">Grado académico</label>
-                                <select id="car-grado" required>
-                                    <option value="">Seleccione el grado</option>
-                                    <option value="Técnico">Técnico</option>
-                                    <option value="Diplomado">Diplomado</option>
-                                    <option value="Bachillerato">Bachillerato</option>
-                                    <option value="Licenciatura">Licenciatura</option>
-                                    <option value="Maestría">Maestría</option>
-                                </select>
-                            </div>
-                            <div class="checkbox-group">
-                                <input type="checkbox" id="car-estado" checked>
-                                <label for="car-estado">Activa</label>
+                                <label for="car-descripcion">Descripción</label>
+                                <input type="text" id="car-descripcion" placeholder="Ej. Formación en desarrollo de software" required>
                             </div>
                             <button type="submit" id="btn-submit-carrera" class="btn">
                                 <i class="fa-solid fa-save" aria-hidden="true"></i> <span id="texto-btn-carrera">Guardar Carrera</span>

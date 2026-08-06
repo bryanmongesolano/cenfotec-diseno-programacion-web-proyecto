@@ -7,9 +7,7 @@ let indiceEdicionEgresado = null;
 // --- EXPRESIONES REGULARES ---
 const regexCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const regexCedula = /^[0-9]{9,12}$/;
-const regexCodigo = /^[A-Za-z0-9-]+$/;
-const regexTelefono = /^[0-9]{8}$/;
-const regexAnio = /^(19|20)\d{2}$/;
+const regexTelefono = /^[0-9]{4}-[0-9]{4}$/;
 
 // --- EVENTOS ---
 document.getElementById('btn-logout')?.addEventListener('click', () => navegar('./inicio-sesion.html'));
@@ -118,34 +116,24 @@ function validarLogin(e) {
 // --- CARRERAS ---
 function guardarCarrera(e) {
     e.preventDefault();
-    const codigo = document.getElementById('car-codigo').value;
     const nombre = document.getElementById('car-nombre').value;
-    const grado = document.getElementById('car-grado').value;
-    const activo = document.getElementById('car-estado').checked;
+    const descripcion = document.getElementById('car-descripcion').value;
 
-    if (codigo.trim() === '') {
-        mostrarMensaje("El código de carrera es obligatorio.", true);
-        document.getElementById('car-codigo').focus(); return;
-    }
-    if (!regexCodigo.test(codigo)) {
-        mostrarMensaje("El código solo acepta letras, números y guiones.", true);
-        document.getElementById('car-codigo').focus(); return;
-    }
     if (nombre.trim() === '') {
         mostrarMensaje("El nombre de la carrera es obligatorio.", true);
         document.getElementById('car-nombre').focus(); return;
     }
-    if (grado === '') {
-        mostrarMensaje("Seleccione un grado académico.", true);
-        document.getElementById('car-grado').focus(); return;
+    if (descripcion.trim() === '') {
+        mostrarMensaje("La descripción de la carrera es obligatoria.", true);
+        document.getElementById('car-descripcion').focus(); return;
     }
 
     if (indiceEdicionCarrera !== null) {
-        listaCarreras[indiceEdicionCarrera] = { codigo, nombre, grado, activo };
+        listaCarreras[indiceEdicionCarrera] = { nombre, descripcion };
         mostrarMensaje("Carrera actualizada exitosamente.");
         salirModoEdicionCarrera();
     } else {
-        listaCarreras.push({ codigo, nombre, grado, activo });
+        listaCarreras.push({ nombre, descripcion });
         mostrarMensaje("Carrera registrada exitosamente.");
     }
 
@@ -170,15 +158,10 @@ function renderizarCarreras() {
         container.classList.remove('hidden');
 
         listaCarreras.forEach((carrera, index) => {
-            const badgeClass = carrera.activo ? 'badge-active' : 'badge-inactive';
-            const badgeText = carrera.activo ? 'Activa' : 'Inactiva';
-
             const fila = document.createElement('tr');
             fila.innerHTML = `
-                        <th scope="row">${carrera.codigo}</th>
-                        <td>${carrera.nombre}</td>
-                        <td>${carrera.grado}</td>
-                        <td><span class="badge ${badgeClass}">${badgeText}</span></td>
+                        <th scope="row">${carrera.nombre}</th>
+                        <td>${carrera.descripcion}</td>
                         <td>
                             <div class="table-actions">
                                 <button type="button" class="btn-icon edit" onclick="entrarModoEdicionCarrera(${index})">
@@ -199,10 +182,8 @@ function renderizarCarreras() {
 
 function entrarModoEdicionCarrera(index) {
     const carrera = listaCarreras[index];
-    document.getElementById('car-codigo').value = carrera.codigo;
     document.getElementById('car-nombre').value = carrera.nombre;
-    document.getElementById('car-grado').value = carrera.grado;
-    document.getElementById('car-estado').checked = carrera.activo;
+    document.getElementById('car-descripcion').value = carrera.descripcion;
     indiceEdicionCarrera = index;
     document.getElementById('texto-btn-carrera').textContent = 'Actualizar Carrera';
     document.getElementById('btn-cancelar-carrera').classList.remove('hidden');
@@ -225,51 +206,45 @@ function eliminarCarrera(index) {
         mostrarMensaje('Carrera eliminada.');
         guardarListasEnLocalStorage();
         renderizarCarreras();
-        cargarCarreras();
     }
 }
 
 // --- EGRESADOS ---
 function guardarEgresado(e) {
     e.preventDefault();
-    const cedula = document.getElementById('egr-cedula').value;
+    const identificacion = document.getElementById('egr-identificacion').value;
     const nombre = document.getElementById('egr-nombre').value;
-    const email = document.getElementById('egr-email').value;
-    const numero = document.getElementById('egr-numero').value;
-    const carrera = document.getElementById('egr-carrera').value;
-    const anio = document.getElementById('egr-anio').value;
+    const correo = document.getElementById('egr-correo').value;
+    const telefono = document.getElementById('egr-telefono').value;
+    const fecha = document.getElementById('egr-fecha').value;
 
-    if (!regexCedula.test(cedula)) {
+    if (!regexCedula.test(identificacion)) {
         mostrarMensaje("Identificación inválida.", true); 
-        document.getElementById('egr-cedula').focus(); return;
+        document.getElementById('egr-identificacion').focus(); return;
     }
     if (nombre.trim() === '') {
         mostrarMensaje("El nombre es requerido.", true);
         document.getElementById('egr-nombre').focus(); return;
     }
-    if (!regexCorreo.test(email)) {
+    if (!regexCorreo.test(correo)) {
         mostrarMensaje("Correo inválido.", true); 
-        document.getElementById('egr-email').focus(); return;
+        document.getElementById('egr-correo').focus(); return;
     }
-    if (!regexTelefono.test(numero)) {
-        mostrarMensaje("Teléfono inválido (8 dígitos).", true); 
-        document.getElementById('egr-numero').focus(); return;
+    if (!regexTelefono.test(telefono)) {
+        mostrarMensaje("Teléfono inválido (formato 8888-8888).", true); 
+        document.getElementById('egr-telefono').focus(); return;
     }
-    if (carrera === '') {
-        mostrarMensaje("Seleccione una carrera.", true); 
-        document.getElementById('egr-carrera').focus(); return;
-    }
-    if (!regexAnio.test(anio)) {
-        mostrarMensaje("Año inválido.", true); 
-        document.getElementById('egr-anio').focus(); return;
+    if (fecha === '') {
+        mostrarMensaje("La fecha de registro es requerida.", true); 
+        document.getElementById('egr-fecha').focus(); return;
     }
 
     if (indiceEdicionEgresado !== null) {
-        listaEgresados[indiceEdicionEgresado] = { cedula, nombre, email, numero, carrera, anio };
+        listaEgresados[indiceEdicionEgresado] = { identificacion, nombre, correo, telefono, fecha };
         mostrarMensaje("Egresado actualizado correctamente.");
         salirModoEdicionEgresado();
     } else {
-        listaEgresados.push({ cedula, nombre, email, numero, carrera, anio });
+        listaEgresados.push({ identificacion, nombre, correo, telefono, fecha });
         mostrarMensaje("Egresado registrado correctamente.");
     }
 
@@ -296,10 +271,11 @@ function renderizarEgresados() {
         listaEgresados.forEach((egresado, index) => {
             const fila = document.createElement('tr');
             fila.innerHTML = `
-                        <th scope="row">${egresado.cedula}</th>
+                        <th scope="row">${egresado.identificacion}</th>
                         <td>${egresado.nombre}</td>
-                        <td>${egresado.carrera}</td>
-                        <td>${egresado.anio}</td>
+                        <td>${egresado.correo}</td>
+                        <td>${egresado.telefono}</td>
+                        <td>${egresado.fecha}</td>
                         <td>
                             <div class="table-actions">
                                 <button type="button" class="btn-icon view" id="btn-ver-${index}" onclick="abrirPerfil(${index})">
@@ -324,13 +300,11 @@ function renderizarEgresados() {
 
 function entrarModoEdicionEgresado(index) {
     const egresado = listaEgresados[index];
-    document.getElementById('egr-cedula').value = egresado.cedula;
+    document.getElementById('egr-identificacion').value = egresado.identificacion;
     document.getElementById('egr-nombre').value = egresado.nombre;
-    document.getElementById('egr-email').value = egresado.email;
-    document.getElementById('egr-numero').value = egresado.numero;
-    document.getElementById('egr-anio').value = egresado.anio;
-    cargarCarreras();
-    document.getElementById('egr-carrera').value = egresado.carrera;
+    document.getElementById('egr-correo').value = egresado.correo;
+    document.getElementById('egr-telefono').value = egresado.telefono;
+    document.getElementById('egr-fecha').value = egresado.fecha;
     indiceEdicionEgresado = index;
     document.getElementById('texto-btn-egresado').textContent = 'Actualizar Egresado';
     document.getElementById('btn-cancelar-egresado').classList.remove('hidden');
@@ -354,20 +328,6 @@ function eliminarEgresado(index) {
         guardarListasEnLocalStorage();
         renderizarEgresados();
     }
-}
-
-function cargarCarreras() {
-    const select = document.getElementById('egr-carrera');
-    select.innerHTML = '<option value="">Seleccione una carrera</option>';
-
-    listaCarreras.forEach(carrera => {
-        const option = document.createElement('option');
-        option.value = carrera.nombre;
-        option.textContent = carrera.activo
-            ? `${carrera.nombre} (${carrera.grado})`
-            : `${carrera.nombre} (${carrera.grado}) - Inactiva`;
-        select.appendChild(option);
-    });
 }
 
 // --- VER PERFIL ---

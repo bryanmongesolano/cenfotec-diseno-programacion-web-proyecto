@@ -39,10 +39,11 @@
                         <table>
                             <thead>
                                 <tr>
-                                    <th scope="col">ID</th>
+                                    <th scope="col">Identificación</th>
                                     <th scope="col">Nombre Completo</th>
-                                    <th scope="col">Carrera</th>
-                                    <th scope="col">Año</th>
+                                    <th scope="col">Correo Electrónico</th>
+                                    <th scope="col">Teléfono</th>
+                                    <th scope="col">Fecha Registro</th>
                                     <th scope="col">Acciones</th>
                                 </tr>
                             </thead>
@@ -57,30 +58,24 @@
                     <form id="form-egresado" novalidate>
                         <fieldset>
                             <div class="form-group">
-                                <label for="egr-cedula">Identificación</label>
-                                <input type="text" id="egr-cedula" placeholder="Ej. 112340567" required>
+                                <label for="egr-identificacion">Identificación</label>
+                                <input type="text" id="egr-identificacion" placeholder="Ej. 112340567" required>
                             </div>
                             <div class="form-group">
                                 <label for="egr-nombre">Nombre completo</label>
                                 <input type="text" id="egr-nombre" placeholder="Nombre y apellidos" required autocomplete="name">
                             </div>
                             <div class="form-group">
-                                <label for="egr-email">Correo electrónico</label>
-                                <input type="email" id="egr-email" placeholder="ejemplo@correo.com" required autocomplete="email">
+                                <label for="egr-correo">Correo electrónico</label>
+                                <input type="email" id="egr-correo" placeholder="ejemplo@correo.com" required autocomplete="email">
                             </div>
                             <div class="form-group">
-                                <label for="egr-numero">Teléfono</label>
-                                <input type="tel" id="egr-numero" placeholder="Ej. 88888888" required autocomplete="tel">
+                                <label for="egr-telefono">Teléfono</label>
+                                <input type="tel" id="egr-telefono" placeholder="Ej. 8888-8888" required autocomplete="tel">
                             </div>
                             <div class="form-group">
-                                <label for="egr-carrera">Carrera graduada</label>
-                                <select id="egr-carrera" required>
-                                    <option value="">Seleccione una carrera</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="egr-anio">Año de graduación</label>
-                                <input type="number" id="egr-anio" placeholder="Ej. 2024" min="1990" max="2100" required>
+                                <label for="egr-fecha">Fecha de registro</label>
+                                <input type="date" id="egr-fecha" required>
                             </div>
                             <button type="submit" id="btn-submit-egresado" class="btn">
                                 <i class="fa-solid fa-save" aria-hidden="true"></i> <span id="texto-btn-egresado">Guardar Egresado</span>
@@ -96,7 +91,6 @@
     <script src="js/script.js"></script>
 
     <script>
-        cargarCarreras();
         renderizarEgresados();
     </script>
 </body>
