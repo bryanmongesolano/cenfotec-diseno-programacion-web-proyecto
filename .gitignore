@@ -1,0 +1,11 @@
+# Dependencias
+node_modules/
+
+# Credenciales
+.env
+
+# Sistema operativo
+.DS_Store
+
+# Archivos internos de Hermes (no van al repositorio)
+.hermes/
