@@ -235,7 +235,6 @@ async function guardarEgresado(e) {
     const nombreCompleto = document.getElementById('egr-nombre').value;
     const correoElectronico = document.getElementById('egr-correo').value;
     const telefono = document.getElementById('egr-telefono').value;
-    const fechaRegistro = document.getElementById('egr-fecha').value;
 
     if (!regexCedula.test(identificacion)) {
         mostrarMensaje("Identificación inválida.", true); 
@@ -253,13 +252,10 @@ async function guardarEgresado(e) {
         mostrarMensaje("Teléfono inválido (formato 8888-8888).", true); 
         document.getElementById('egr-telefono').focus(); return;
     }
-    if (fechaRegistro === '') {
-        mostrarMensaje("La fecha de registro es requerida.", true); 
-        document.getElementById('egr-fecha').focus(); return;
-    }
 
     if (indiceEdicionEgresado !== null) {
-        listaEgresados[indiceEdicionEgresado] = { identificacion, nombreCompleto, correoElectronico, telefono, fechaRegistro };
+        const egresadoOriginal = listaEgresados[indiceEdicionEgresado];
+        listaEgresados[indiceEdicionEgresado] = { identificacion, nombreCompleto, correoElectronico, telefono, fechaRegistro: egresadoOriginal.fechaRegistro };
         mostrarMensaje("Egresado actualizado correctamente.");
         salirModoEdicionEgresado();
         document.getElementById('form-egresado').reset();
@@ -268,6 +264,8 @@ async function guardarEgresado(e) {
         return;
     }
 
+    const hoy = new Date();
+    const fechaRegistro = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
     await crearEgresado({ identificacion, nombreCompleto, correoElectronico, telefono, fechaRegistro });
     document.getElementById('form-egresado').reset();
     mostrarMensaje("Egresado registrado correctamente.");
@@ -324,7 +322,6 @@ function entrarModoEdicionEgresado(index) {
     document.getElementById('egr-nombre').value = egresado.nombreCompleto;
     document.getElementById('egr-correo').value = egresado.correoElectronico;
     document.getElementById('egr-telefono').value = egresado.telefono;
-    document.getElementById('egr-fecha').value = egresado.fechaRegistro ? egresado.fechaRegistro.slice(0, 10) : '';
     indiceEdicionEgresado = index;
     document.getElementById('texto-btn-egresado').textContent = 'Actualizar Egresado';
     document.getElementById('btn-cancelar-egresado').classList.remove('hidden');
