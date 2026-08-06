@@ -1,1 +1,0 @@
-Este es un proyecto universitario de prueba para validar nuestros conocimientos en las tecnologías Front-end más básicas. El objetivo es crear una aplicación para gestionar ingresados de la universidad. ¿Me vas a ayudar a programarlo y a que quede justo como lo necesitan. No se deben usar técnicas complejas de programación ni demás.
