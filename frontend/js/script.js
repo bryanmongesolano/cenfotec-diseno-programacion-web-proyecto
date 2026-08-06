@@ -38,6 +38,63 @@ function navegar(url) {
     window.location.href = url;
 }
 
+// --- API REST ---
+const API_URL = 'http://localhost:3000';
+
+async function obtenerEgresados() {
+    try {
+        const respuesta = await fetch(API_URL + '/egresados');
+        if (!respuesta.ok) throw new Error('Error al obtener los egresados');
+        return await respuesta.json();
+    } catch (error) {
+        mostrarMensaje('No se pudo conectar con el servidor.', true);
+        return [];
+    }
+}
+
+async function obtenerCarreras() {
+    try {
+        const respuesta = await fetch(API_URL + '/carreras');
+        if (!respuesta.ok) throw new Error('Error al obtener las carreras');
+        return await respuesta.json();
+    } catch (error) {
+        mostrarMensaje('No se pudo conectar con el servidor.', true);
+        return [];
+    }
+}
+
+async function crearEgresado(datos) {
+    try {
+        const respuesta = await fetch(API_URL + '/egresados', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(datos)
+        });
+        const cuerpo = await respuesta.json();
+        if (!respuesta.ok) throw new Error(cuerpo.mensajeError || 'Error al crear el egresado');
+        return cuerpo;
+    } catch (error) {
+        mostrarMensaje(error.message, true);
+        throw error;
+    }
+}
+
+async function crearCarrera(datos) {
+    try {
+        const respuesta = await fetch(API_URL + '/carreras', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(datos)
+        });
+        const cuerpo = await respuesta.json();
+        if (!respuesta.ok) throw new Error(cuerpo.mensajeError || 'Error al crear la carrera');
+        return cuerpo;
+    } catch (error) {
+        mostrarMensaje(error.message, true);
+        throw error;
+    }
+}
+
 // --- LOGIN ---
 function validarLogin(e) {
     e.preventDefault();
